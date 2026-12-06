@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img">
+  <rect width="480" height="600" fill="#ead6c1"/>
+  <circle cx="100" cy="122" r="76" fill="#f8a348"/>
+  <path d="M64 500h352" stroke="#1e1e1e" stroke-width="2" opacity=".3"/>
+  <path d="m172 240 68-115 68 115h-39v151h-58V240h-39Z" fill="#db4a2b" stroke="#1e1e1e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M240 390v96M168 486h144" stroke="#1e1e1e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M196 238h88" stroke="#fbe4ca" stroke-width="10"/>
+  <path d="m156 212 84-128 84 128" fill="none" stroke="#1e1e1e" stroke-width="6"/>
+  <text x="240" y="542" text-anchor="middle" fill="#1e1e1e" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">MAISON</text>
+</svg>

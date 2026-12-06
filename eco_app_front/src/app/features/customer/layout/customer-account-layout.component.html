@@ -1,0 +1,24 @@
+<div class="customer-layout">
+  <app-header>
+    <app-session-menu />
+  </app-header>
+  <main id="main-content" class="page-shell customer-layout__main">
+    <div class="customer-layout__heading">
+      <p class="eyebrow">Espace personnel</p>
+      <h1>Mon compte</h1>
+    </div>
+    <div class="customer-layout__content">
+      <aside class="customer-layout__sidebar" aria-label="Navigation du compte">
+        <app-sidebar
+          [items]="navigationItems"
+          label="Navigation du compte"
+          orientation="adaptive"
+        />
+      </aside>
+      <section class="customer-layout__outlet">
+        <router-outlet />
+      </section>
+    </div>
+  </main>
+  <app-footer />
+</div>

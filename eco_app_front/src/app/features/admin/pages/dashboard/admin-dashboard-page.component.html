@@ -1,0 +1,56 @@
+<section class="admin-page">
+  <header class="admin-page__heading">
+    <p class="eyebrow">Administration</p>
+    <h1>Tableau de bord</h1>
+    <p>
+      @if (demoMode) {
+        Aperçu calculé à partir du catalogue local de démonstration.
+      } @else {
+        Indicateurs limités aux données réellement exposées par le backend.
+      }
+    </p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement des indicateurs" />
+  } @else if (error()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadOverview()" />
+  } @else {
+    <section class="admin-metrics" aria-label="Indicateurs du catalogue">
+      <article class="card admin-metric">
+        <p>Produits actifs</p>
+        <strong>{{ activeProductCount() }}</strong>
+        <span>
+          {{
+            demoMode
+              ? 'Comptage des produits actifs du catalogue de démonstration.'
+              : 'Comptage renvoyé par la recherche publique des produits actifs.'
+          }}
+        </span>
+      </article>
+      <article class="card admin-metric">
+        <p>Catégories</p>
+        <strong>{{ categoryCount() }}</strong>
+        <span>
+          {{
+            demoMode
+              ? 'Comptage des catégories de démonstration.'
+              : 'Comptage renvoyé par l’API de catégories.'
+          }}
+        </span>
+      </article>
+    </section>
+
+    <section class="card admin-data-notice">
+      <h2>Limites des données disponibles</h2>
+      <p>
+        Le backend ne fournit pas de rapports de ventes, de chiffre d’affaires, de clients ou de
+        stocks agrégés. Aucun graphique ni indicateur de ce type n’est simulé.
+      </p>
+      <p>
+        L’API d’authentification ne renvoie pas les rôles. La session protège l’accès à cette
+        interface, tandis que le backend reste responsable de l’autorisation des opérations.
+      </p>
+    </section>
+  }
+</section>

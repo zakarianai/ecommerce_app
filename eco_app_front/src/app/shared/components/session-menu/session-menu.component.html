@@ -1,0 +1,19 @@
+<nav class="session-menu" aria-label="Compte">
+  @if (auth.isAuthenticated()) {
+    <span class="session-user">{{ auth.currentUser()?.email }}</span>
+    <button
+      class="button button-secondary"
+      type="button"
+      [disabled]="loggingOut()"
+      (click)="logout()"
+    >
+      {{ loggingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
+    </button>
+  } @else {
+    <a routerLink="/login">Se connecter</a>
+    <a routerLink="/register">Créer un compte</a>
+  }
+  @if (logoutError()) {
+    <span class="session-error" role="alert">{{ logoutError() }}</span>
+  }
+</nav>

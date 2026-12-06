@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img">
+  <rect width="480" height="600" fill="#f1c7bb"/>
+  <circle cx="365" cy="140" r="90" fill="#ff89a9"/>
+  <path d="M66 498h348" stroke="#1e1e1e" stroke-width="2" opacity=".3"/>
+  <path d="M135 210h210l-20 247H155l-20-247Z" fill="#e4e2dd" stroke="#1e1e1e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M183 210c0-57 24-89 57-89s57 32 57 89" fill="none" stroke="#1e1e1e" stroke-width="10"/>
+  <path d="M164 304h152" stroke="#db4a2b" stroke-width="22"/>
+  <path d="M184 348h112" stroke="#1e1e1e" stroke-width="5" opacity=".5"/>
+  <text x="240" y="426" text-anchor="middle" fill="#1e1e1e" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">ECOAPP</text>
+</svg>

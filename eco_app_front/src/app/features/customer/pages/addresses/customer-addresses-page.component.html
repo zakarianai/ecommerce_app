@@ -1,0 +1,191 @@
+<div class="account-page-content">
+  <header class="account-page-heading">
+    <p class="eyebrow">Carnet d’adresses</p>
+    <h2>Livraison et facturation</h2>
+    <p>
+      Le backend conserve les adresses du compte sans catégorie distincte. Une adresse peut être
+      sélectionnée comme adresse de livraison ou de facturation lors d’une commande.
+    </p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement des adresses" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadAddresses()" />
+  } @else {
+    <section class="address-list" aria-labelledby="saved-addresses-title">
+      <h3 id="saved-addresses-title">Adresses enregistrées</h3>
+      @if (addresses().length === 0) {
+        <p class="address-empty">Aucune adresse enregistrée.</p>
+      } @else {
+        <div class="address-grid">
+          @for (address of addresses(); track address.id) {
+            <article class="address-card">
+              <div class="address-card__heading">
+                <h4>{{ address.label || 'Adresse' }}</h4>
+                @if (address.defaultAddress) {
+                  <span class="address-default">Par défaut</span>
+                }
+              </div>
+              <p>
+                <strong>{{ address.recipientName }}</strong><br />
+                {{ address.addressLine1 }}
+                @if (address.addressLine2) {
+                  <br />{{ address.addressLine2 }}
+                }
+                <br />{{ address.postalCode }} {{ address.city }}
+                @if (address.region) {
+                  <br />{{ address.region }}
+                }
+                <br />{{ address.countryCode }}
+              </p>
+              @if (address.phoneNumber) {
+                <p class="address-card__phone">{{ address.phoneNumber }}</p>
+              }
+            </article>
+          }
+        </div>
+      }
+      <p class="address-note">
+        L’API ne propose pas encore la modification ni la suppression d’une adresse.
+      </p>
+    </section>
+
+    <section class="address-form-panel" aria-labelledby="new-address-title">
+      <h3 id="new-address-title">Ajouter une adresse</h3>
+      <form class="address-form" [formGroup]="form" (ngSubmit)="saveAddress()" novalidate>
+        <label class="form-field">
+          <span>Libellé (facultatif)</span>
+          <input class="form-control" formControlName="label" maxlength="80" />
+          @if (form.controls.label.touched && form.controls.label.errors?.['maxlength']) {
+            <span class="field-error">80 caractères maximum.</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Nom du destinataire</span>
+          <input
+            class="form-control"
+            formControlName="recipientName"
+            autocomplete="name"
+            maxlength="160"
+            [attr.aria-invalid]="isFieldInvalid('recipientName')"
+          />
+          @if (isFieldInvalid('recipientName')) {
+            <span class="field-error">{{ fieldError('recipientName') }}</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Téléphone (facultatif)</span>
+          <input
+            class="form-control"
+            type="tel"
+            formControlName="phoneNumber"
+            autocomplete="tel"
+            maxlength="32"
+          />
+          @if (
+            form.controls.phoneNumber.touched && form.controls.phoneNumber.errors?.['maxlength']
+          ) {
+            <span class="field-error">32 caractères maximum.</span>
+          }
+        </label>
+        <label class="form-field address-form__wide">
+          <span>Adresse</span>
+          <input
+            class="form-control"
+            formControlName="addressLine1"
+            autocomplete="address-line1"
+            maxlength="255"
+            [attr.aria-invalid]="isFieldInvalid('addressLine1')"
+          />
+          @if (isFieldInvalid('addressLine1')) {
+            <span class="field-error">{{ fieldError('addressLine1') }}</span>
+          }
+        </label>
+        <label class="form-field address-form__wide">
+          <span>Complément (facultatif)</span>
+          <input
+            class="form-control"
+            formControlName="addressLine2"
+            autocomplete="address-line2"
+            maxlength="255"
+          />
+          @if (
+            form.controls.addressLine2.touched && form.controls.addressLine2.errors?.['maxlength']
+          ) {
+            <span class="field-error">255 caractères maximum.</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Ville</span>
+          <input
+            class="form-control"
+            formControlName="city"
+            autocomplete="address-level2"
+            maxlength="120"
+            [attr.aria-invalid]="isFieldInvalid('city')"
+          />
+          @if (isFieldInvalid('city')) {
+            <span class="field-error">{{ fieldError('city') }}</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Région (facultatif)</span>
+          <input
+            class="form-control"
+            formControlName="region"
+            autocomplete="address-level1"
+            maxlength="120"
+          />
+          @if (form.controls.region.touched && form.controls.region.errors?.['maxlength']) {
+            <span class="field-error">120 caractères maximum.</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Code postal</span>
+          <input
+            class="form-control"
+            formControlName="postalCode"
+            autocomplete="postal-code"
+            maxlength="32"
+            [attr.aria-invalid]="isFieldInvalid('postalCode')"
+          />
+          @if (isFieldInvalid('postalCode')) {
+            <span class="field-error">{{ fieldError('postalCode') }}</span>
+          }
+        </label>
+        <label class="form-field">
+          <span>Pays (code ISO à deux lettres)</span>
+          <input
+            class="form-control"
+            formControlName="countryCode"
+            autocomplete="country"
+            maxlength="2"
+            [attr.aria-invalid]="isFieldInvalid('countryCode')"
+          />
+          @if (isFieldInvalid('countryCode')) {
+            <span class="field-error">{{ fieldError('countryCode') }}</span>
+          }
+        </label>
+        <label class="address-form__checkbox">
+          <input type="checkbox" formControlName="defaultAddress" />
+          <span>Définir comme adresse par défaut</span>
+        </label>
+
+        @if (formError()) {
+          <p class="account-error address-form__wide" role="alert">{{ formError() }}</p>
+        }
+        @if (successMessage()) {
+          <p class="account-success address-form__wide" role="status">{{ successMessage() }}</p>
+        }
+        <button
+          class="button address-form__wide"
+          type="submit"
+          [disabled]="form.invalid || saving()"
+        >
+          {{ saving() ? 'Enregistrement…' : 'Ajouter cette adresse' }}
+        </button>
+      </form>
+    </section>
+  }
+</div>

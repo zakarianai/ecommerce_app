@@ -1,0 +1,130 @@
+.account-page-content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.account-page-heading {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.account-page-heading .eyebrow,
+.account-page-heading h2,
+.account-page-heading p:last-child {
+  margin: 0;
+}
+
+.account-page-heading h2 {
+  font-size: var(--text-24);
+}
+
+.account-page-heading p:last-child,
+.account-empty {
+  color: var(--color-muted);
+}
+
+.account-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-4);
+}
+
+.account-summary-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-4);
+}
+
+.account-summary-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-14);
+}
+
+.account-summary-card strong {
+  font-size: var(--text-24);
+  overflow-wrap: anywhere;
+}
+
+.account-summary-card a,
+.account-section__heading > a {
+  color: var(--color-brand);
+  font-weight: 650;
+}
+
+.account-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.account-section__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.account-section__heading .eyebrow,
+.account-section__heading h3 {
+  margin: 0;
+}
+
+.account-section__heading h3 {
+  margin-top: var(--space-2);
+}
+
+.account-table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.account-table {
+  min-width: 42rem;
+}
+
+.account-table td {
+  white-space: nowrap;
+}
+
+.order-status {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  font-size: var(--text-12);
+  font-weight: 700;
+  padding: var(--space-1) var(--space-2);
+}
+
+.order-status[data-status='PENDING'] {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.order-status[data-status='CANCELLED'],
+.order-status[data-status='REFUNDED'] {
+  background: var(--color-error-tint);
+  color: var(--color-danger);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 40rem) {
+  .account-section__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

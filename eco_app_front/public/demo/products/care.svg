@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img">
+  <rect width="480" height="600" fill="#f3d9d5"/>
+  <circle cx="110" cy="126" r="78" fill="#ff89a9"/>
+  <path d="M70 500h340" stroke="#1e1e1e" stroke-width="2" opacity=".3"/>
+  <path d="M190 150h100v42h-100z" fill="#1e1e1e"/>
+  <path d="M165 192h150v231c0 31-24 56-54 56h-42c-30 0-54-25-54-56V192Z" fill="#e4e2dd" stroke="#1e1e1e" stroke-width="8"/>
+  <path d="M176 275h128v95H176z" fill="#db4a2b"/>
+  <path d="M205 309h70" stroke="#fff" stroke-width="8"/>
+  <text x="240" y="404" text-anchor="middle" fill="#1e1e1e" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">SOIN</text>
+</svg>

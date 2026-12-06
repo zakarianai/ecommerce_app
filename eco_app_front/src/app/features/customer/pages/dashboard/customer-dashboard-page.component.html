@@ -1,0 +1,76 @@
+<div class="account-page-content">
+  <header class="account-page-heading">
+    <p class="eyebrow">Mon espace</p>
+    <h2>Vue d’ensemble</h2>
+    <p>Consultez les informations de votre compte et vos dernières commandes.</p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement de votre espace client" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadDashboard()" />
+  } @else if (data(); as dashboard) {
+    <section class="account-summary-grid" aria-label="Résumé du compte">
+      <article class="account-summary-card">
+        <p>Profil</p>
+        <strong>{{ dashboard.profile.email }}</strong>
+        <a routerLink="/account/profile">Gérer mon profil</a>
+      </article>
+      <article class="account-summary-card">
+        <p>Adresses</p>
+        <strong>{{ dashboard.addresses.length }}</strong>
+        <a routerLink="/account/addresses">Gérer mes adresses</a>
+      </article>
+      <article class="account-summary-card">
+        <p>Commandes</p>
+        <strong>{{ dashboard.orders.totalElements }}</strong>
+        <a routerLink="/account/orders">Voir l’historique</a>
+      </article>
+    </section>
+
+    <section class="account-section" aria-labelledby="recent-orders-title">
+      <div class="account-section__heading">
+        <div>
+          <p class="eyebrow">Activité</p>
+          <h3 id="recent-orders-title">Commandes récentes</h3>
+        </div>
+        <a routerLink="/account/orders">Tout l’historique</a>
+      </div>
+
+      @if (dashboard.orders.content.length === 0) {
+        <p class="account-empty">Aucune commande n’est disponible pour le moment.</p>
+      } @else {
+        <div class="account-table-wrap">
+          <table class="data-table account-table">
+            <thead>
+              <tr>
+                <th scope="col">Commande</th>
+                <th scope="col">Date</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Total</th>
+                <th scope="col"><span class="visually-hidden">Détail</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (order of dashboard.orders.content; track order.id) {
+                <tr>
+                  <td>{{ order.orderNumber }}</td>
+                  <td>{{ formatDate(order.createdAt) }}</td>
+                  <td>
+                    <span class="order-status" [attr.data-status]="order.status">
+                      {{ statusLabel(order.status) }}
+                    </span>
+                  </td>
+                  <td>{{ formatMoney(order.total, order.currency) }}</td>
+                  <td>
+                    <a [routerLink]="['/account/orders', order.id]">Détails</a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</div>

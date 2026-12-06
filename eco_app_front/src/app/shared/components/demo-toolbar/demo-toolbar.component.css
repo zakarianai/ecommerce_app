@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+.demo-toolbar {
+  position: relative;
+  z-index: 110;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  background: var(--color-ink);
+  color: var(--rf-white);
+  padding: var(--space-2) var(--content-gutter);
+}
+
+.demo-toolbar__notice {
+  font-size: var(--text-12);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.demo-toolbar a,
+.demo-toolbar button,
+.demo-toolbar select {
+  min-height: var(--control-small);
+  border: 1px solid rgb(255 255 255 / 55%);
+  background: transparent;
+  color: inherit;
+  padding: 0 var(--space-2);
+}
+
+.demo-toolbar a {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-12);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.demo-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-12);
+}
+
+.demo-toolbar select option {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+.demo-toolbar button {
+  cursor: pointer;
+  font-size: var(--text-12);
+  font-weight: 700;
+}
+
+.demo-toolbar button:hover,
+.demo-toolbar a:hover {
+  background: var(--rf-white);
+  color: var(--color-ink);
+}
+
+@media (max-width: 40rem) {
+  .demo-toolbar {
+    justify-content: flex-start;
+    gap: var(--space-2);
+  }
+
+  .demo-toolbar__notice {
+    width: 100%;
+  }
+}

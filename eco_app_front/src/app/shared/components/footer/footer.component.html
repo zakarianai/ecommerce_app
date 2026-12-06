@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand-link" routerLink="/">EcoApp</a>
+      <p class="site-footer__description">
+        Les catégories, produits et prix sont chargés depuis la boutique EcoApp.
+      </p>
+    </div>
+    <details class="site-footer__group" open>
+      <summary>Boutique</summary>
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/products">Catalogue</a>
+    </details>
+    <details class="site-footer__group" open>
+      <summary>Compte</summary>
+      <a routerLink="/account">Mon compte</a>
+      <a routerLink="/cart">Panier</a>
+    </details>
+    <details class="site-footer__group" open>
+      <summary>Accès</summary>
+      <a routerLink="/login">Se connecter</a>
+      <a routerLink="/register">Créer un compte</a>
+    </details>
+  </div>
+  <div class="site-footer__bottom">
+    <span class="site-footer__year" aria-hidden="true">{{ year }}</span>
+    <p class="site-footer__copyright">&copy; {{ year }} EcoApp</p>
+  </div>
+</footer>

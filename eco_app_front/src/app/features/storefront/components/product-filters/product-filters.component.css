@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.product-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.product-filters label,
+.product-filters__price {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.product-filters label > span,
+.product-filters__price legend {
+  color: var(--color-ink);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.product-filters__price {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  padding: 0;
+}
+
+.product-filters__price legend {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.product-filters__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--text-12);
+}
+
+.product-filters__reset {
+  width: fit-content;
+  grid-column: 1 / -1;
+}

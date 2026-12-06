@@ -1,0 +1,40 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(calc(100% - 2 * var(--content-gutter)), var(--content-public));
+  margin-inline: auto;
+}
+
+.editorial-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.rule {
+  border: 0;
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.reading-width {
+  max-width: var(--content-reading);
+}
+
+.motion-rise {
+  animation: slide-up 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}

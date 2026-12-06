@@ -1,0 +1,98 @@
+<div class="page-shell page-content order-page">
+  <header class="order-heading">
+    <p class="eyebrow">Suivi de commande</p>
+    <h1>Détails de votre commande</h1>
+    <p>Les informations ci-dessous proviennent du serveur.</p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement de la commande" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="retry()" />
+  } @else if (order(); as currentOrder) {
+    <section class="order-panel">
+      <div class="order-panel__header">
+        <div>
+          <p class="eyebrow">Numéro de commande</p>
+          <h2>{{ currentOrder.orderNumber }}</h2>
+          <p>Créée le {{ formatDate(currentOrder.createdAt) }}</p>
+        </div>
+        <span class="order-status" [attr.data-status]="currentOrder.status">
+          {{ statusLabel(currentOrder.status) }}
+        </span>
+      </div>
+
+      <section class="order-tracking" aria-labelledby="order-tracking-title">
+        <h3 id="order-tracking-title">Suivi du statut</h3>
+        @if (currentOrder.status === 'CANCELLED' || currentOrder.status === 'REFUNDED') {
+          <p class="order-tracking__terminal" role="status">
+            Statut actuel : {{ statusLabel(currentOrder.status) }}.
+          </p>
+        } @else {
+          <ol class="order-timeline">
+            @for (status of statusSteps; track status) {
+              <li
+                [class.order-timeline__step--reached]="isStatusReached(currentOrder.status, status)"
+                [class.order-timeline__step--current]="isCurrentStatus(currentOrder.status, status)"
+                [attr.aria-current]="isCurrentStatus(currentOrder.status, status) ? 'step' : null"
+              >
+                <span aria-hidden="true"></span>
+                {{ statusLabel(status) }}
+              </li>
+            }
+          </ol>
+          <p class="order-tracking__note">
+            Le backend ne fournit pas de transporteur ni de numéro de suivi. Cette chronologie
+            reflète uniquement le statut de la commande.
+          </p>
+        }
+      </section>
+
+      @if (currentOrder.status === 'PENDING') {
+        <div class="order-pending" role="status">
+          <h3>Commande en attente</h3>
+          <p>
+            Le backend indique le statut « En attente ». Cette page ne confirme pas un paiement ni
+            une commande finalisée.
+          </p>
+        </div>
+      }
+
+      <h3>Articles</h3>
+      <ul class="order-items">
+        @for (item of currentOrder.items; track item.id) {
+          <li>
+            <div>
+              <strong>{{ item.productName }}</strong>
+              <span>Réf. {{ item.sku }} · Quantité : {{ item.quantity }}</span>
+            </div>
+            <span>{{ formatMoney(item.lineTotal, currentOrder.currency) }}</span>
+          </li>
+        }
+      </ul>
+
+      <dl class="order-totals">
+        <div>
+          <dt>Sous-total</dt>
+          <dd>{{ formatMoney(currentOrder.subtotal, currentOrder.currency) }}</dd>
+        </div>
+        <div>
+          <dt>Livraison</dt>
+          <dd>{{ formatMoney(currentOrder.shippingCost, currentOrder.currency) }}</dd>
+        </div>
+        <div>
+          <dt>Taxes</dt>
+          <dd>{{ formatMoney(currentOrder.tax, currentOrder.currency) }}</dd>
+        </div>
+        <div class="order-totals__total">
+          <dt>Total serveur</dt>
+          <dd>{{ formatMoney(currentOrder.total, currentOrder.currency) }}</dd>
+        </div>
+      </dl>
+
+      <p class="order-currency">Devise : {{ currentOrder.currency }}</p>
+      <a class="order-history-link" routerLink="/account/orders">Retour à l’historique</a>
+      <a class="button" routerLink="/products">Continuer mes achats</a>
+    </section>
+  }
+</div>

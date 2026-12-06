@@ -1,0 +1,92 @@
+<section class="admin-page">
+  <header class="admin-page__heading">
+    <div>
+      <p class="eyebrow">Catalogue</p>
+      <h1>Catégories</h1>
+      <p>Les résultats sont recherchés et paginés par le backend.</p>
+    </div>
+    <a class="button" routerLink="/admin/categories/new">Créer une catégorie</a>
+  </header>
+
+  @if (notice()) {
+    <p class="admin-page__success" role="status">{{ notice() }}</p>
+  }
+  @if (actionError()) {
+    <p class="admin-page__error" role="alert">{{ actionError() }}</p>
+  }
+
+  <label class="form-field admin-search">
+    <span>Rechercher une catégorie</span>
+    <input class="form-control" type="search" [formControl]="search" placeholder="Nom" />
+  </label>
+
+  <section class="admin-results" aria-live="polite">
+    @if (loading()) {
+      <app-loading label="Chargement des catégories" />
+    } @else if (loadError()) {
+      <app-error-state [config]="errorConfig()" (retryRequested)="load(query().page)" />
+    } @else if (pageData(); as result) {
+      <p class="admin-results__summary">
+        {{ result.totalElements }} {{ result.totalElements === 1 ? 'catégorie' : 'catégories' }}
+      </p>
+      @if (result.content.length > 0) {
+        <div class="admin-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">Slug</th>
+                <th scope="col">Description</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (category of result.content; track category.id) {
+                <tr>
+                  <td>
+                    <strong>{{ category.name }}</strong>
+                  </td>
+                  <td>{{ category.slug }}</td>
+                  <td>{{ category.description || '—' }}</td>
+                  <td class="admin-table__actions">
+                    <a
+                      class="button button-secondary"
+                      [routerLink]="['/admin/categories', category.id]"
+                    >
+                      Détails
+                    </a>
+                    <a
+                      class="button button-secondary"
+                      [routerLink]="['/admin/categories', category.id, 'edit']"
+                    >
+                      Modifier
+                    </a>
+                    <button
+                      class="button button-danger"
+                      type="button"
+                      [disabled]="deletingId() !== null"
+                      (click)="requestDelete(category)"
+                    >
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (result.totalPages > 1) {
+          <app-pagination [pagination]="pagination()" (pageChange)="onPageChanged($event)" />
+        }
+      } @else {
+        <app-empty-state [config]="emptyState" />
+      }
+    }
+  </section>
+
+  <app-confirm-dialog
+    [config]="deleteConfig()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</section>

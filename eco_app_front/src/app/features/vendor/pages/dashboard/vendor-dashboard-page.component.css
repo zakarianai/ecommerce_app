@@ -1,0 +1,44 @@
+.vendor-page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.vendor-page__heading {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.vendor-page__heading h1,
+.vendor-page__heading p:last-child {
+  margin: 0;
+}
+
+.vendor-page__heading h1 {
+  font-size: clamp(var(--text-32), 4vw, var(--text-40));
+}
+
+.vendor-page__heading p:last-child {
+  color: var(--color-muted);
+}
+
+.vendor-data-notice {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 56rem;
+}
+
+.vendor-data-notice h2,
+.vendor-data-notice p {
+  margin: 0;
+}
+
+.vendor-data-notice h2 {
+  font-size: var(--text-20);
+}
+
+.vendor-data-notice p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}

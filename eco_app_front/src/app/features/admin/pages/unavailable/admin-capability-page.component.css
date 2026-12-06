@@ -1,0 +1,16 @@
+.admin-unavailable {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 48rem;
+}
+
+.admin-unavailable h1,
+.admin-unavailable p {
+  margin: 0;
+}
+
+.admin-unavailable p:not(.eyebrow) {
+  color: var(--color-muted);
+  line-height: 1.6;
+}

@@ -1,0 +1,60 @@
+<div class="account-page-content">
+  <header class="account-page-heading">
+    <p class="eyebrow">Préférences et sécurité</p>
+    <h2>Paramètres du compte</h2>
+    <p>Consultez les informations disponibles et gérez votre session.</p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement des paramètres" />
+  } @else if (profile(); as currentProfile) {
+    <section class="settings-panel" aria-labelledby="account-details-title">
+      <div>
+        <p class="eyebrow">Compte</p>
+        <h3 id="account-details-title">Informations actuelles</h3>
+      </div>
+      <dl class="settings-details">
+        <div>
+          <dt>Adresse e-mail</dt>
+          <dd>{{ currentProfile.email }}</dd>
+        </div>
+        <div>
+          <dt>État</dt>
+          <dd>{{ currentProfile.enabled ? 'Actif' : 'Désactivé' }}</dd>
+        </div>
+      </dl>
+      <a class="button button-secondary" routerLink="/account/profile">
+        Modifier l’adresse e-mail
+      </a>
+    </section>
+
+    <section class="settings-panel" aria-labelledby="session-title">
+      <div>
+        <p class="eyebrow">Sécurité</p>
+        <h3 id="session-title">Session</h3>
+      </div>
+      <p class="settings-note">
+        Les jetons d’authentification restent en mémoire dans le navigateur. Le backend ne fournit
+        pas de route de changement de mot de passe.
+      </p>
+      @if (errorMessage()) {
+        <p class="account-error" role="alert">{{ errorMessage() }}</p>
+      }
+      <button
+        class="button button-secondary"
+        type="button"
+        [disabled]="loggingOut()"
+        (click)="logout()"
+      >
+        {{ loggingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
+      </button>
+    </section>
+  } @else if (errorMessage()) {
+    <section class="settings-panel" role="alert">
+      <p class="account-error">{{ errorMessage() }}</p>
+      <button class="button button-secondary" type="button" (click)="loadSettings()">
+        Réessayer
+      </button>
+    </section>
+  }
+</div>

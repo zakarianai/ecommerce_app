@@ -1,0 +1,226 @@
+.order-page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  max-width: var(--content-reading);
+  margin-inline: auto;
+}
+
+.order-heading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.order-heading h1 {
+  margin: 0;
+  font-size: clamp(var(--text-32), 5vw, var(--text-56));
+  letter-spacing: -0.045em;
+}
+
+.order-heading p:last-child {
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.order-panel {
+  display: grid;
+  gap: var(--space-5);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-page);
+  padding: var(--space-6);
+}
+
+.order-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-line);
+  padding-bottom: var(--space-4);
+}
+
+.order-panel__header h2,
+.order-panel h3 {
+  margin: 0;
+}
+
+.order-panel__header p:last-child {
+  margin: var(--space-2) 0 0;
+  color: var(--color-secondary);
+}
+
+.order-status {
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-tint);
+  color: var(--color-primary-strong);
+  font-size: var(--text-14);
+  font-weight: 700;
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+.order-status[data-status='PENDING'] {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.order-status[data-status='CANCELLED'],
+.order-status[data-status='REFUNDED'] {
+  background: var(--color-error-tint);
+  color: var(--color-error);
+}
+
+.order-pending {
+  display: grid;
+  gap: var(--space-2);
+  border-inline-start: var(--focus-width) solid var(--color-warning);
+  background: var(--color-warning-tint);
+  padding: var(--space-4);
+}
+
+.order-pending h3,
+.order-tracking h3 {
+  font-size: var(--text-16);
+}
+
+.order-pending p {
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.order-tracking {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.order-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-timeline li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--color-secondary);
+  font-size: var(--text-12);
+  text-align: center;
+}
+
+.order-timeline li span {
+  width: var(--space-3);
+  aspect-ratio: 1;
+  border: var(--focus-width) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-page);
+}
+
+.order-timeline__step--reached {
+  color: var(--color-primary-strong) !important;
+}
+
+.order-timeline__step--reached span {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.order-timeline__step--current {
+  font-weight: 750;
+}
+
+.order-tracking__note,
+.order-tracking__terminal {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: var(--text-14);
+}
+
+.order-items {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-line);
+  padding-bottom: var(--space-3);
+}
+
+.order-items li div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.order-items li div span,
+.order-currency {
+  color: var(--color-secondary);
+  font-size: var(--text-14);
+}
+
+.order-items li > span {
+  white-space: nowrap;
+}
+
+.order-totals {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.order-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.order-totals dt {
+  color: var(--color-secondary);
+}
+
+.order-totals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  text-align: end;
+}
+
+.order-totals__total {
+  border-top: var(--border-width) solid var(--color-line);
+  padding-top: var(--space-3);
+  font-size: var(--text-18);
+}
+
+.order-currency {
+  margin: 0;
+}
+
+.order-panel > .button,
+.order-history-link {
+  width: fit-content;
+}
+
+@media (max-width: 36rem) {
+  .order-panel__header {
+    flex-direction: column;
+  }
+
+  .order-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .order-timeline li {
+    grid-template-columns: var(--space-4) 1fr;
+    justify-items: start;
+    text-align: start;
+  }
+}

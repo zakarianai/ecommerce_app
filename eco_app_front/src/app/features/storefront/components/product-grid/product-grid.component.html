@@ -1,0 +1,5 @@
+<div class="product-grid" role="list">
+  @for (product of products(); track product.id) {
+    <app-product-card role="listitem" [product]="product" />
+  }
+</div>

@@ -1,0 +1,35 @@
+<section class="product-gallery" aria-label="Galerie produit">
+  @if (images().length > 0) {
+    <div class="product-gallery__main">
+      <img
+        [src]="images()[activeImageIndex()]"
+        [alt]="productName()"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    @if (images().length > 1) {
+      <div class="product-gallery__thumbnails" aria-label="Autres images du produit">
+        @for (image of images(); track $index; let index = $index) {
+          <button
+            type="button"
+            [attr.aria-label]="'Afficher l’image ' + (index + 1)"
+            [attr.aria-pressed]="activeImageIndex() === index"
+            (click)="selectImage(index)"
+          >
+            <img [src]="image" alt="" loading="lazy" decoding="async" />
+          </button>
+        }
+      </div>
+    }
+  } @else {
+    <div
+      class="product-gallery__unavailable"
+      role="img"
+      aria-label="Aucune image produit fournie par le catalogue"
+    >
+      <span class="product-gallery__mark" aria-hidden="true">EA</span>
+      <p>Les images ne sont pas disponibles pour ce produit.</p>
+    </div>
+  }
+</section>

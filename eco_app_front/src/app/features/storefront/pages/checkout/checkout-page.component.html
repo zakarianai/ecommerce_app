@@ -1,0 +1,413 @@
+<div class="page-shell page-content checkout-page">
+  <header class="checkout-heading">
+    <p class="eyebrow">Finalisation</p>
+    <h1>Finaliser ma commande</h1>
+    <p>
+      @if (demoMode) {
+        Panier et stock simulés localement. Aucune commande réelle ne sera créée.
+      } @else {
+        Les montants définitifs et le stock sont validés par le backend.
+      }
+    </p>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Préparation du checkout" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadCheckout()" />
+  } @else if (cart(); as basket) {
+    @if (basket.items.length === 0) {
+      <section class="checkout-panel checkout-empty">
+        <h2>Votre panier est vide</h2>
+        <p>Ajoutez des produits avant de continuer.</p>
+        <a class="button" routerLink="/cart">Retour au panier</a>
+      </section>
+    } @else {
+      <nav class="checkout-steps" aria-label="Étapes du checkout">
+        <ol>
+          @for (checkoutStep of steps; track checkoutStep.id) {
+            <li [class.checkout-step--active]="step() === checkoutStep.id">
+              <span>{{ checkoutStep.id }}</span>
+              {{ checkoutStep.label }}
+            </li>
+          }
+        </ol>
+      </nav>
+
+      @if (stockChecks().length > 0) {
+        <section class="stock-review" aria-label="Vérification du stock">
+          @if (!stockVerified()) {
+            <app-loading
+              [label]="
+                demoMode
+                  ? 'Vérification locale du stock de démonstration'
+                  : 'Vérification du stock auprès du serveur'
+              "
+            />
+          } @else if (stockValid()) {
+            <p class="stock-review__success" role="status">
+              {{
+                demoMode
+                  ? 'Disponibilité du catalogue de démonstration vérifiée localement.'
+                  : 'Disponibilité vérifiée.'
+              }}
+            </p>
+          } @else {
+            <div class="stock-review__warning" role="alert">
+              <p>{{ stockCheckError() }}</p>
+              <ul>
+                @for (check of stockChecks(); track check.itemId) {
+                  @if (check.message) {
+                    <li>{{ check.message }}</li>
+                  }
+                }
+              </ul>
+              <button class="button button-secondary" type="button" (click)="retryStockCheck()">
+                Revérifier le stock
+              </button>
+            </div>
+          }
+        </section>
+      } @else if (!stockVerified()) {
+        <app-loading
+          [label]="
+            demoMode
+              ? 'Vérification locale du stock de démonstration'
+              : 'Vérification du stock auprès du serveur'
+          "
+        />
+      } @else if (stockCheckError()) {
+        <p class="checkout-alert" role="alert">{{ stockCheckError() }}</p>
+      }
+
+      @if (step() === 1) {
+        <section class="checkout-panel" aria-labelledby="address-step-title">
+          <div class="checkout-panel__heading">
+            <div>
+              <p class="eyebrow">Étape 1</p>
+              <h2 id="address-step-title">Adresse de livraison</h2>
+            </div>
+            <a class="text-link" routerLink="/cart">Modifier le panier</a>
+          </div>
+
+          @if (addresses().length > 0 && !creatingAddress()) {
+            <label class="form-field">
+              <span>Choisir une adresse enregistrée</span>
+              <select
+                class="form-control"
+                [value]="selectedAddressId() ?? ''"
+                (change)="selectAddress($event)"
+              >
+                @for (address of addresses(); track address.id) {
+                  <option [value]="address.id">
+                    {{ address.label || address.recipientName }} — {{ address.city }},
+                    {{ address.countryCode }}
+                  </option>
+                }
+              </select>
+            </label>
+            <button class="button button-secondary" type="button" (click)="startNewAddress()">
+              Ajouter une adresse
+            </button>
+          } @else {
+            <form
+              class="address-form"
+              [formGroup]="addressForm"
+              (ngSubmit)="saveAddress()"
+              novalidate
+            >
+              @if (addresses().length > 0) {
+                <button class="text-link" type="button" (click)="useSavedAddress()">
+                  Utiliser une adresse enregistrée
+                </button>
+              }
+
+              <label class="form-field">
+                <span>Nom de l’adresse (facultatif)</span>
+                <input
+                  class="form-control"
+                  formControlName="label"
+                  autocomplete="off"
+                  maxlength="80"
+                  [attr.aria-invalid]="isFieldInvalid('label')"
+                  aria-describedby="label-error"
+                />
+                @if (isFieldInvalid('label')) {
+                  <span class="field-error" id="label-error">{{ fieldError('label') }}</span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Nom du destinataire</span>
+                <input
+                  class="form-control"
+                  formControlName="recipientName"
+                  autocomplete="name"
+                  [attr.aria-invalid]="isFieldInvalid('recipientName')"
+                  aria-describedby="recipientName-error"
+                />
+                @if (isFieldInvalid('recipientName')) {
+                  <span class="field-error" id="recipientName-error">
+                    {{ fieldError('recipientName') }}
+                  </span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Téléphone (facultatif)</span>
+                <input
+                  class="form-control"
+                  type="tel"
+                  formControlName="phoneNumber"
+                  autocomplete="tel"
+                  maxlength="32"
+                  [attr.aria-invalid]="isFieldInvalid('phoneNumber')"
+                  aria-describedby="phoneNumber-error"
+                />
+                @if (isFieldInvalid('phoneNumber')) {
+                  <span class="field-error" id="phoneNumber-error">
+                    {{ fieldError('phoneNumber') }}
+                  </span>
+                }
+              </label>
+              <label class="form-field address-form__wide">
+                <span>Adresse</span>
+                <input
+                  class="form-control"
+                  formControlName="addressLine1"
+                  autocomplete="address-line1"
+                  maxlength="255"
+                  [attr.aria-invalid]="isFieldInvalid('addressLine1')"
+                  aria-describedby="addressLine1-error"
+                />
+                @if (isFieldInvalid('addressLine1')) {
+                  <span class="field-error" id="addressLine1-error">
+                    {{ fieldError('addressLine1') }}
+                  </span>
+                }
+              </label>
+              <label class="form-field address-form__wide">
+                <span>Complément d’adresse (facultatif)</span>
+                <input
+                  class="form-control"
+                  formControlName="addressLine2"
+                  autocomplete="address-line2"
+                  maxlength="255"
+                  [attr.aria-invalid]="isFieldInvalid('addressLine2')"
+                  aria-describedby="addressLine2-error"
+                />
+                @if (isFieldInvalid('addressLine2')) {
+                  <span class="field-error" id="addressLine2-error">
+                    {{ fieldError('addressLine2') }}
+                  </span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Ville</span>
+                <input
+                  class="form-control"
+                  formControlName="city"
+                  autocomplete="address-level2"
+                  maxlength="120"
+                  [attr.aria-invalid]="isFieldInvalid('city')"
+                  aria-describedby="city-error"
+                />
+                @if (isFieldInvalid('city')) {
+                  <span class="field-error" id="city-error">{{ fieldError('city') }}</span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Région (facultatif)</span>
+                <input
+                  class="form-control"
+                  formControlName="region"
+                  autocomplete="address-level1"
+                  maxlength="120"
+                  [attr.aria-invalid]="isFieldInvalid('region')"
+                  aria-describedby="region-error"
+                />
+                @if (isFieldInvalid('region')) {
+                  <span class="field-error" id="region-error">{{ fieldError('region') }}</span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Code postal</span>
+                <input
+                  class="form-control"
+                  formControlName="postalCode"
+                  autocomplete="postal-code"
+                  maxlength="32"
+                  [attr.aria-invalid]="isFieldInvalid('postalCode')"
+                  aria-describedby="postalCode-error"
+                />
+                @if (isFieldInvalid('postalCode')) {
+                  <span class="field-error" id="postalCode-error">
+                    {{ fieldError('postalCode') }}
+                  </span>
+                }
+              </label>
+              <label class="form-field">
+                <span>Pays (code ISO à deux lettres)</span>
+                <input
+                  class="form-control"
+                  formControlName="countryCode"
+                  autocomplete="country"
+                  maxlength="2"
+                  [attr.aria-invalid]="isFieldInvalid('countryCode')"
+                  aria-describedby="countryCode-error"
+                />
+                @if (isFieldInvalid('countryCode')) {
+                  <span class="field-error" id="countryCode-error">
+                    {{ fieldError('countryCode') }}
+                  </span>
+                }
+              </label>
+              <label class="address-form__checkbox">
+                <input type="checkbox" formControlName="defaultAddress" />
+                <span>Définir comme adresse par défaut</span>
+              </label>
+
+              @if (addressError()) {
+                <p class="checkout-alert address-form__wide" role="alert">{{ addressError() }}</p>
+              }
+              <button
+                class="button address-form__wide"
+                type="submit"
+                [disabled]="addressForm.invalid || savingAddress()"
+              >
+                {{
+                  savingAddress() ? 'Enregistrement…' : 'Enregistrer et sélectionner cette adresse'
+                }}
+              </button>
+            </form>
+          }
+
+          @if (addressSuccess()) {
+            <p class="checkout-success" role="status">{{ addressSuccess() }}</p>
+          }
+          <div class="checkout-actions">
+            <a class="button button-secondary" routerLink="/cart">Retour au panier</a>
+            <button
+              class="button"
+              type="button"
+              [disabled]="!canContinueAddress()"
+              (click)="continueFromAddress()"
+            >
+              Continuer
+            </button>
+          </div>
+        </section>
+      } @else if (step() === 2) {
+        <section class="checkout-panel" aria-labelledby="delivery-step-title">
+          <p class="eyebrow">Étape 2</p>
+          <h2 id="delivery-step-title">Livraison</h2>
+          <div class="checkout-notice">
+            <h3>Aucune option de livraison disponible</h3>
+            <p>
+              Le backend ne fournit pas de méthodes, de délai ni de devis de livraison. Aucune
+              option ni aucun frais ne sont inventés ici.
+            </p>
+          </div>
+          <div class="checkout-actions">
+            <button class="button button-secondary" type="button" (click)="goBack(1)">
+              Retour à l’adresse
+            </button>
+            <button
+              class="button"
+              type="button"
+              [disabled]="!stockValid()"
+              (click)="continueToSummary()"
+            >
+              Continuer
+            </button>
+          </div>
+        </section>
+      } @else if (step() === 3) {
+        <section class="checkout-panel" aria-labelledby="summary-step-title">
+          <p class="eyebrow">Étape 3</p>
+          <h2 id="summary-step-title">Récapitulatif</h2>
+          @if (selectedAddress(); as address) {
+            <div class="checkout-address">
+              <h3>Adresse sélectionnée</h3>
+              <p>
+                {{ address.recipientName }}<br />
+                {{ address.addressLine1 }}
+                @if (address.addressLine2) {
+                  <br />{{ address.addressLine2 }}
+                }
+                <br />{{ address.postalCode }} {{ address.city }}
+                @if (address.region) {
+                  <br />{{ address.region }}
+                }
+                <br />{{ address.countryCode }}
+              </p>
+              <button class="text-link" type="button" (click)="goBack(1)">
+                Modifier l’adresse
+              </button>
+            </div>
+          }
+          <ul class="checkout-items">
+            @for (item of basket.items; track item.id) {
+              <li>
+                <span>{{ item.productName }} × {{ item.quantity }}</span>
+                <strong>{{ item.lineTotal | productPrice }}</strong>
+              </li>
+            }
+          </ul>
+          <dl class="checkout-totals">
+            <div>
+              <dt>
+                {{ demoMode ? 'Total actuel du panier démo' : 'Total actuel du panier (serveur)' }}
+              </dt>
+              <dd>{{ basket.total | productPrice }}</dd>
+            </div>
+            <div>
+              <dt>Livraison et taxes</dt>
+              <dd>Non estimées</dd>
+            </div>
+          </dl>
+          <p class="checkout-disclaimer">
+            @if (demoMode) {
+              Ce total est une simulation locale, pas un prix final. Aucune commande ni aucun
+              paiement ne sera créé.
+            } @else {
+              Ce total n’est pas un prix final de commande. Le backend recalcule les prix et valide
+              le stock lors de la création de commande; aucune commande ne sera créée dans cette
+              phase sans paiement disponible.
+            }
+          </p>
+          <div class="checkout-actions">
+            <button class="button button-secondary" type="button" (click)="goBack(2)">
+              Retour à la livraison
+            </button>
+            <button
+              class="button"
+              type="button"
+              [disabled]="!selectedAddress() || !stockValid()"
+              (click)="continueToPayment()"
+            >
+              Continuer vers le paiement
+            </button>
+          </div>
+        </section>
+      } @else {
+        <section class="checkout-panel payment-blocked" aria-labelledby="payment-step-title">
+          <p class="eyebrow">Étape 4</p>
+          <h2 id="payment-step-title">Paiement indisponible</h2>
+          <div class="payment-blocked__message" role="alert">
+            <h3>Le paiement n’est pas configuré</h3>
+            <p>
+              Le backend ne publie aucun endpoint de paiement. Pour éviter une commande impayée, la
+              soumission est désactivée : aucune commande n’a été créée et aucune donnée de carte
+              bancaire n’est demandée.
+            </p>
+          </div>
+          <div class="checkout-actions">
+            <button class="button button-secondary" type="button" (click)="goBack(3)">
+              Retour au récapitulatif
+            </button>
+            <a class="button" routerLink="/cart">Revenir au panier</a>
+          </div>
+        </section>
+      }
+    }
+  }
+</div>

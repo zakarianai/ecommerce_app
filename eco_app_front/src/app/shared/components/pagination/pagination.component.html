@@ -1,0 +1,19 @@
+<nav class="pagination" aria-label="Pagination">
+  <button
+    class="button button-secondary"
+    type="button"
+    [disabled]="pagination().currentPage <= 1"
+    (click)="pageChange.emit(pagination().currentPage - 1)"
+  >
+    Précédent
+  </button>
+  <span aria-live="polite"> Page {{ pagination().currentPage }} sur {{ totalPages() }} </span>
+  <button
+    class="button button-secondary"
+    type="button"
+    [disabled]="pagination().currentPage >= totalPages()"
+    (click)="pageChange.emit(pagination().currentPage + 1)"
+  >
+    Suivant
+  </button>
+</nav>

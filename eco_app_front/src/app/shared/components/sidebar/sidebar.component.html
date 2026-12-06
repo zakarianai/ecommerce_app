@@ -1,0 +1,21 @@
+<nav
+  class="sidebar-navigation"
+  [class.sidebar-navigation--adaptive]="orientation() === 'adaptive'"
+  [class.sidebar-navigation--compact]="compact()"
+  [class.sidebar-navigation--vertical]="orientation() === 'vertical'"
+  [attr.aria-label]="label()"
+>
+  @for (item of items(); track item.route) {
+    <a
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-label]="item.label"
+    >
+      <span class="sidebar-navigation__initial" aria-hidden="true">{{
+        item.label.slice(0, 1)
+      }}</span>
+      <span class="sidebar-navigation__label">{{ item.label }}</span>
+    </a>
+  }
+</nav>

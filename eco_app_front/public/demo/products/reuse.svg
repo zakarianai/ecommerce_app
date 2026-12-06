@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img">
+  <rect width="480" height="600" fill="#f3b07b"/>
+  <circle cx="370" cy="112" r="95" fill="#f9d1b5"/>
+  <path d="M66 498h348" stroke="#1e1e1e" stroke-width="2" opacity=".3"/>
+  <path d="M188 115h104l17 48v263c0 31-23 56-52 56h-34c-29 0-52-25-52-56V163l17-48Z" fill="#e4e2dd" stroke="#1e1e1e" stroke-width="8"/>
+  <path d="M202 86h76v30h-76z" fill="#1e1e1e"/>
+  <path d="M181 230h118v128H181z" fill="#db4a2b"/>
+  <path d="M204 273h72" stroke="#fff" stroke-width="8"/>
+  <text x="240" y="426" text-anchor="middle" fill="#1e1e1e" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">REUSE</text>
+</svg>

@@ -1,0 +1,17 @@
+@media (min-width: 48rem) {
+  :root {
+    --content-gutter: var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --content-gutter: var(--space-8);
+  }
+}
+
+@media (max-width: 29.999rem) {
+  :root {
+    --content-gutter: var(--space-4);
+  }
+}

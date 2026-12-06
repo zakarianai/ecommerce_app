@@ -1,0 +1,22 @@
+@if (enabled) {
+  <aside class="demo-toolbar" aria-label="Outils de démonstration">
+    <span class="demo-toolbar__notice" role="status">
+      DÉMO — données locales uniquement, aucune autorisation réelle
+    </span>
+    <a routerLink="/demo">Parcours des pages</a>
+    <label>
+      <span>État</span>
+      <select
+        [value]="data.scenario()"
+        aria-label="Choisir un état de démonstration"
+        (change)="setScenario($event)"
+      >
+        <option value="normal">Données normales</option>
+        <option value="empty">État vide</option>
+        <option value="loading">Chargement lent</option>
+        <option value="error">Erreur simulée</option>
+      </select>
+    </label>
+    <button type="button" (click)="restart()">Recommencer</button>
+  </aside>
+}

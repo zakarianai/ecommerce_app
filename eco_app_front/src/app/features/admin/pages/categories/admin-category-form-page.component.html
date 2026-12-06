@@ -1,0 +1,107 @@
+<section class="admin-page">
+  <header class="admin-page__heading">
+    <div>
+      <p class="eyebrow">Catalogue / Catégories</p>
+      <h1>{{ isEditing ? 'Modifier la catégorie' : 'Créer une catégorie' }}</h1>
+      <p>Les champs et limites suivent le DTO catégorie publié par le backend.</p>
+    </div>
+    <a class="button button-secondary" routerLink="/admin/categories">Retour aux catégories</a>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement du formulaire catégorie" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadCategory()" />
+  } @else {
+    <form class="card admin-form" [formGroup]="form" (ngSubmit)="saveCategory()" novalidate>
+      <label class="form-field">
+        <span>Nom</span>
+        <input
+          class="form-control"
+          formControlName="name"
+          maxlength="120"
+          [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+          aria-describedby="category-name-error"
+        />
+        @if (form.controls.name.touched && form.controls.name.errors?.['required']) {
+          <span class="field-error" id="category-name-error">Le nom est obligatoire.</span>
+        } @else if (form.controls.name.touched && form.controls.name.errors?.['maxlength']) {
+          <span class="field-error" id="category-name-error"
+            >Le nom ne peut dépasser 120 caractères.</span
+          >
+        }
+      </label>
+
+      <label class="form-field">
+        <span>Slug</span>
+        <input
+          class="form-control"
+          formControlName="slug"
+          maxlength="150"
+          autocomplete="off"
+          [attr.aria-invalid]="form.controls.slug.touched && form.controls.slug.invalid"
+          aria-describedby="category-slug-error"
+        />
+        @if (form.controls.slug.touched && form.controls.slug.errors?.['required']) {
+          <span class="field-error" id="category-slug-error">Le slug est obligatoire.</span>
+        } @else if (form.controls.slug.touched && form.controls.slug.errors?.['maxlength']) {
+          <span class="field-error" id="category-slug-error"
+            >Le slug ne peut dépasser 150 caractères.</span
+          >
+        }
+      </label>
+
+      <label class="form-field">
+        <span>Description</span>
+        <textarea
+          class="form-control admin-form__textarea"
+          formControlName="description"
+          maxlength="2000"
+          rows="5"
+          [attr.aria-invalid]="
+            form.controls.description.touched && form.controls.description.invalid
+          "
+          aria-describedby="category-description-error"
+        ></textarea>
+        @if (form.controls.description.touched && form.controls.description.errors?.['maxlength']) {
+          <span class="field-error" id="category-description-error">
+            La description ne peut dépasser 2 000 caractères.
+          </span>
+        }
+      </label>
+
+      @if (saveError()) {
+        <p class="admin-form__error" role="alert">{{ saveError() }}</p>
+      }
+      @if (saveSuccess()) {
+        <p class="admin-form__success" role="status">{{ saveSuccess() }}</p>
+      }
+      @if (createdCategoryId(); as createdId) {
+        <a class="button button-secondary" [routerLink]="['/admin/categories', createdId]">
+          Consulter la catégorie créée
+        </a>
+      }
+
+      <div class="admin-form__actions">
+        <button
+          class="button"
+          type="submit"
+          [disabled]="form.invalid || saving() || createdCategoryId() !== null"
+        >
+          {{
+            saving()
+              ? 'Enregistrement…'
+              : isEditing
+                ? 'Enregistrer les modifications'
+                : 'Créer la catégorie'
+          }}
+        </button>
+        @if (createdCategoryId()) {
+          <button class="button button-secondary" type="button" (click)="startAnotherCategory()">
+            Créer une autre catégorie
+          </button>
+        }
+      </div>
+    </form>
+  }
+</section>

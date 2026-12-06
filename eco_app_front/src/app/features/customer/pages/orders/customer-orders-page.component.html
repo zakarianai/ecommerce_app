@@ -1,0 +1,68 @@
+<div class="account-page-content">
+  <header class="account-page-heading">
+    <div>
+      <p class="eyebrow">Achats</p>
+      <h2>Historique des commandes</h2>
+      <p>Les statuts et montants affichés sont ceux retournés par le backend.</p>
+    </div>
+    <button
+      class="button button-secondary"
+      type="button"
+      [disabled]="loading() || exporting() || (orders()?.totalElements ?? 0) === 0"
+      (click)="exportOrders()"
+    >
+      {{ exporting() ? 'Préparation du CSV…' : 'Exporter mes commandes (CSV)' }}
+    </button>
+  </header>
+
+  @if (exportError()) {
+    <p class="orders-export__error" role="alert">{{ exportError() }}</p>
+  }
+  @if (exportSuccess()) {
+    <p class="orders-export__success" role="status">{{ exportSuccess() }}</p>
+  }
+
+  @if (loading()) {
+    <app-loading label="Chargement de vos commandes" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadOrders()" />
+  } @else if (orders(); as page) {
+    @if (page.content.length === 0) {
+      <app-empty-state [config]="emptyState" />
+    } @else {
+      <div class="account-table-wrap">
+        <table class="data-table orders-table">
+          <thead>
+            <tr>
+              <th scope="col">Commande</th>
+              <th scope="col">Date</th>
+              <th scope="col">Articles</th>
+              <th scope="col">Statut</th>
+              <th scope="col">Total</th>
+              <th scope="col"><span class="visually-hidden">Détail</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of page.content; track order.id) {
+              <tr>
+                <td>{{ order.orderNumber }}</td>
+                <td>{{ formatDate(order.createdAt) }}</td>
+                <td>{{ order.items.length }}</td>
+                <td>
+                  <span class="order-status" [attr.data-status]="order.status">
+                    {{ statusLabel(order.status) }}
+                  </span>
+                </td>
+                <td>{{ formatMoney(order.total, order.currency) }}</td>
+                <td><a [routerLink]="['/account/orders', order.id]">Suivre</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (page.totalPages > 1) {
+        <app-pagination [pagination]="pagination()" (pageChange)="changePage($event)" />
+      }
+    }
+  }
+</div>

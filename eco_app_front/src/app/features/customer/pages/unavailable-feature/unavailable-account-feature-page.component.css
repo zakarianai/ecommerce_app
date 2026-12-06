@@ -1,0 +1,26 @@
+.account-page-content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.account-unavailable {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.account-unavailable .eyebrow,
+.account-unavailable h2,
+.account-unavailable p {
+  margin: 0;
+}
+
+.account-unavailable h2 {
+  font-size: var(--text-20);
+}
+
+.account-unavailable p:not(.eyebrow) {
+  max-width: 48rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}

@@ -1,0 +1,102 @@
+<div class="page-shell page-content product-detail-page">
+  <a class="detail-back-link" routerLink="/products">
+    <span aria-hidden="true">←</span>
+    Retour au catalogue
+  </a>
+
+  @if (loading()) {
+    <app-loading label="Chargement du produit" />
+  } @else if (notFound()) {
+    <app-empty-state [config]="notFoundState" />
+  } @else if (loadError()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="retry()" />
+  } @else if (product(); as item) {
+    <div class="product-detail-layout">
+      <app-product-gallery [productName]="item.name" [images]="imagesFor(item)" />
+
+      <article class="product-detail">
+        <p class="eyebrow">Référence {{ item.sku }}</p>
+        <h1>{{ item.name }}</h1>
+        <p class="product-detail__price">
+          {{ item.price | productPrice }}
+        </p>
+
+        @if (item.stockQuantity > 0) {
+          <p class="product-detail__availability">
+            <span class="product-detail__stock-dot" aria-hidden="true"></span>
+            {{ item.stockQuantity }} unités disponibles
+          </p>
+          @if (auth.isAuthenticated()) {
+            <div class="product-detail__purchase">
+              <div class="quantity-control" aria-label="Quantité à ajouter">
+                <button
+                  type="button"
+                  [disabled]="requestedQuantity() <= 1 || addingToCart()"
+                  aria-label="Diminuer la quantité"
+                  (click)="changeRequestedQuantity(-1)"
+                >
+                  −
+                </button>
+                <span aria-live="polite">{{ requestedQuantity() }}</span>
+                <button
+                  type="button"
+                  [disabled]="requestedQuantity() >= item.stockQuantity || addingToCart()"
+                  aria-label="Augmenter la quantité"
+                  (click)="changeRequestedQuantity(1)"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                class="button"
+                type="button"
+                [disabled]="addingToCart()"
+                (click)="addToCart()"
+              >
+                {{ addingToCart() ? 'Ajout…' : 'Ajouter au panier' }}
+              </button>
+            </div>
+          } @else {
+            <a
+              class="button product-detail__login"
+              [routerLink]="['/login']"
+              [queryParams]="{ returnUrl: '/products/' + item.id }"
+            >
+              Connectez-vous pour ajouter au panier
+            </a>
+          }
+          @if (addError()) {
+            <p class="product-detail__purchase-error" role="alert">{{ addError() }}</p>
+          }
+          @if (addSuccess()) {
+            <p class="product-detail__purchase-success" role="status">
+              {{ addSuccess() }}
+              <a routerLink="/cart">Voir le panier</a>
+            </p>
+          }
+        } @else {
+          <p class="product-detail__availability product-detail__availability--out">
+            Actuellement indisponible
+          </p>
+        }
+
+        @if (item.description) {
+          <section class="product-detail__section" aria-labelledby="description-title">
+            <h2 id="description-title">Description</h2>
+            <p>{{ item.description }}</p>
+          </section>
+        }
+
+        <section class="product-detail__section" aria-labelledby="variants-title">
+          <h2 id="variants-title">Variantes</h2>
+          <p>Le catalogue ne fournit pas de variantes pour ce produit.</p>
+        </section>
+
+        <section class="product-detail__section" aria-labelledby="reviews-title">
+          <h2 id="reviews-title">Avis clients</h2>
+          <p>Les avis ne sont pas encore disponibles pour ce produit.</p>
+        </section>
+      </article>
+    </div>
+  }
+</div>

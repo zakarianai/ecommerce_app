@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light;
+
+  --rf-background: #e4e2dd;
+  --rf-primary-text: #1e1e1e;
+  --rf-accent-red: #db4a2b;
+  --rf-warm-orange: #f8a348;
+  --rf-soft-pink: #ff89a9;
+  --rf-campaign-background: #d9d6d0;
+  --rf-secondary-text: #444444;
+  --rf-white: #ffffff;
+
+  --color-ink: var(--rf-primary-text);
+  --color-secondary: var(--rf-secondary-text);
+  --color-page: var(--rf-background);
+  --color-surface: var(--rf-white);
+  --color-warm: var(--rf-campaign-background);
+  --color-line: rgb(30 30 30 / 20%);
+  --color-primary: var(--rf-accent-red);
+  --color-primary-strong: #a9341d;
+  --color-primary-hover: var(--rf-soft-pink);
+  --color-primary-tint: #f6d2c9;
+  --color-accent: var(--rf-warm-orange);
+  --color-accent-tint: #fbe4ca;
+  --color-success: var(--rf-primary-text);
+  --color-success-tint: var(--rf-warm-orange);
+  --color-error: #a9341d;
+  --color-error-hover: #862715;
+  --color-error-tint: #f6d2c9;
+  --color-warning: var(--rf-primary-text);
+  --color-warning-tint: var(--rf-warm-orange);
+  --color-info: var(--rf-primary-text);
+  --color-info-tint: var(--rf-campaign-background);
+  --overlay-scrim: rgb(30 30 30 / 62%);
+  --overlay-soft: rgb(30 30 30 / 10%);
+
+  --font-body: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Clash Display', 'Arial Black', Impact, sans-serif;
+  --text-12: 0.75rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-24: 1.5rem;
+  --text-32: 2rem;
+  --text-40: 2.5rem;
+  --text-56: 3.5rem;
+  --text-72: 4.5rem;
+  --text-96: 6rem;
+  --text-128: 8rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-5: 1.25rem;
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  --elevation-0: none;
+  --elevation-1: 0 0.5rem 1.5rem rgb(30 30 30 / 8%);
+  --elevation-2: 0 1rem 2.5rem rgb(30 30 30 / 18%);
+  --duration-hover: 180ms;
+  --duration-panel: 240ms;
+  --duration-drawer: 320ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-content: 0;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  --content-public: 90rem;
+  --content-reading: 42.5rem;
+  --content-form: 30rem;
+  --content-auth: 27.5rem;
+  --content-admin: 100rem;
+  --sidebar-width: 16.5rem;
+  --sidebar-collapsed: 4.5rem;
+  --header-height: 4.5rem;
+  --header-height-compact: 3.75rem;
+  --control-large: 3rem;
+  --control-medium: 2.5rem;
+  --control-small: 2rem;
+  --content-gutter: var(--space-4);
+  --hero-height-mobile: 34rem;
+  --hero-height-tablet: 42rem;
+  --hero-height-desktop: 100svh;
+  --product-image-ratio: 3 / 4;
+  --product-image-min-width: 16rem;
+  --admin-row-height: 3.25rem;
+  --admin-row-height-compact: 2.5rem;
+  --cart-thumb-width: 6rem;
+  --cart-summary-width: 24rem;
+  --detail-sticky-offset: 6rem;
+  --table-scroll-offset: 3rem;
+  --detail-action-height: 4rem;
+
+  --color-brand: var(--color-primary-strong);
+  --color-brand-strong: var(--color-primary-strong);
+  --color-brand-soft: var(--color-primary-tint);
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-secondary);
+  --color-border: var(--color-line);
+  --color-surface-subtle: var(--color-warm);
+  --color-danger: var(--color-error);
+  --color-focus: var(--color-primary-strong);
+  --shadow-card: var(--elevation-0);
+  --content-width: var(--content-public);
+}

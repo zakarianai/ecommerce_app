@@ -1,0 +1,115 @@
+<section class="admin-page">
+  <header class="admin-page__heading">
+    <div>
+      <p class="eyebrow">Catalogue</p>
+      <h1>Produits</h1>
+      <p>Gestion des produits retournés par l’API du catalogue.</p>
+    </div>
+    <a class="button" routerLink="/admin/products/new">Créer un produit</a>
+  </header>
+
+  <p class="admin-page__notice" role="note">
+    La recherche backend ne retourne que les produits actifs. Les réponses API ne contiennent pas
+    d’images; la gestion d’images n’est donc pas disponible.
+  </p>
+
+  <section class="admin-filters card" aria-label="Filtres produits">
+    <label class="form-field">
+      <span>Rechercher</span>
+      <input class="form-control" type="search" [formControl]="search" placeholder="Nom, SKU..." />
+    </label>
+    <label class="form-field">
+      <span>Catégorie</span>
+      <select class="form-control" [formControl]="categoryFilter">
+        <option value="">Toutes les catégories</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </label>
+  </section>
+
+  @if (categoryError()) {
+    <p class="admin-page__error" role="alert">{{ categoryError() }}</p>
+  }
+  @if (notice()) {
+    <p class="admin-page__success" role="status">{{ notice() }}</p>
+  }
+  @if (actionError()) {
+    <p class="admin-page__error" role="alert">{{ actionError() }}</p>
+  }
+
+  <section class="admin-results" aria-live="polite">
+    @if (loading()) {
+      <app-loading label="Chargement des produits" />
+    } @else if (loadError()) {
+      <app-error-state [config]="errorConfig()" (retryRequested)="load(query().page)" />
+    } @else if (pageData(); as result) {
+      <p class="admin-results__summary">
+        {{ result.totalElements }}
+        {{ result.totalElements === 1 ? 'produit actif' : 'produits actifs' }}
+      </p>
+      @if (result.content.length > 0) {
+        <div class="admin-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Produit</th>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Stock</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of result.content; track product.id) {
+                <tr>
+                  <td>
+                    <strong>{{ product.name }}</strong>
+                    <span class="admin-table__secondary">{{ product.sku }}</span>
+                  </td>
+                  <td>{{ categoryName(product.categoryId) }}</td>
+                  <td>{{ product.price | number: '1.2-2' }}</td>
+                  <td>{{ product.stockQuantity }}</td>
+                  <td class="admin-table__actions">
+                    <a
+                      class="button button-secondary"
+                      [routerLink]="['/admin/products', product.id]"
+                    >
+                      Détails
+                    </a>
+                    <a
+                      class="button button-secondary"
+                      [routerLink]="['/admin/products', product.id, 'edit']"
+                    >
+                      Modifier
+                    </a>
+                    <button
+                      class="button button-danger"
+                      type="button"
+                      [disabled]="deletingId() !== null"
+                      (click)="requestDelete(product)"
+                    >
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (result.totalPages > 1) {
+          <app-pagination [pagination]="pagination()" (pageChange)="onPageChanged($event)" />
+        }
+      } @else {
+        <app-empty-state [config]="emptyState" />
+      }
+    }
+  </section>
+
+  <app-confirm-dialog
+    [config]="deleteConfig()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+</section>

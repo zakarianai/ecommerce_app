@@ -1,0 +1,66 @@
+<div class="vendor-layout">
+  <app-header brand="Espace vendeur" homeRoute="/vendor/dashboard">
+    <div class="vendor-header-actions">
+      <button
+        class="button button-secondary vendor-sidebar-toggle vendor-sidebar-toggle--desktop"
+        type="button"
+        [attr.aria-expanded]="!collapsed()"
+        [attr.aria-label]="collapsed() ? 'Afficher le menu vendeur' : 'Réduire le menu vendeur'"
+        (click)="toggleCollapsed()"
+      >
+        {{ collapsed() ? 'Afficher le menu' : 'Réduire le menu' }}
+      </button>
+      <button
+        class="button button-secondary vendor-sidebar-toggle vendor-sidebar-toggle--mobile"
+        type="button"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-label="Ouvrir le menu vendeur"
+        (click)="openMobileNavigation()"
+      >
+        Menu
+      </button>
+      <app-session-menu />
+    </div>
+  </app-header>
+
+  <div class="vendor-workspace" [class.vendor-workspace--collapsed]="collapsed()">
+    <aside
+      class="vendor-workspace__sidebar"
+      [class.vendor-workspace__sidebar--mobile-open]="mobileOpen()"
+      [class.vendor-workspace__sidebar--collapsed]="collapsed()"
+      aria-label="Navigation vendeur"
+      (click)="closeMobileNavigation()"
+    >
+      <app-sidebar
+        [items]="navigationItems"
+        label="Navigation vendeur"
+        [compact]="collapsed() && !mobileOpen()"
+        orientation="vertical"
+      />
+    </aside>
+    @if (mobileOpen()) {
+      <button
+        class="vendor-workspace__overlay"
+        type="button"
+        aria-label="Fermer le menu vendeur"
+        (click)="closeMobileNavigation()"
+      ></button>
+    }
+
+    <main id="main-content" class="vendor-workspace__main">
+      <nav class="vendor-breadcrumbs" aria-label="Fil d’Ariane">
+        @for (item of breadcrumbs(); track $index; let last = $last) {
+          @if (last) {
+            <span aria-current="page">{{ item.label }}</span>
+          } @else {
+            <a [routerLink]="item.route">{{ item.label }}</a>
+            <span aria-hidden="true">/</span>
+          }
+        }
+      </nav>
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-footer />
+</div>

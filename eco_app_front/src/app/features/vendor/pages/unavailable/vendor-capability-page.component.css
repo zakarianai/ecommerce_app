@@ -1,0 +1,16 @@
+.vendor-unavailable {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 52rem;
+}
+
+.vendor-unavailable h1,
+.vendor-unavailable p {
+  margin: 0;
+}
+
+.vendor-unavailable p:not(.eyebrow) {
+  color: var(--color-muted);
+  line-height: 1.6;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img">
+  <rect width="480" height="600" fill="#c7d4c6"/>
+  <circle cx="359" cy="126" r="73" fill="#f8a348"/>
+  <path d="m0 386 142-150 97 105 93-132 148 177v214H0z" fill="#54725f"/>
+  <path d="m0 432 121-92 93 86 91-116 175 139v151H0z" fill="#1e1e1e"/>
+  <path d="M177 250h126l26 42v113c0 30-22 54-50 54h-78c-28 0-50-24-50-54V292l26-42Z" fill="#db4a2b" stroke="#f3e7d8" stroke-width="8"/>
+  <path d="M196 251c4-53 20-78 44-78s40 25 44 78" fill="none" stroke="#f3e7d8" stroke-width="9"/>
+  <text x="240" y="548" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">PLEIN AIR</text>
+</svg>

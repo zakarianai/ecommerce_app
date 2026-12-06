@@ -1,0 +1,54 @@
+<section class="admin-page">
+  <header class="admin-page__heading">
+    <div>
+      <p class="eyebrow">Catalogue / Produits</p>
+      <h1>Détail du produit</h1>
+    </div>
+    <a class="button button-secondary" routerLink="/admin/products">Retour aux produits</a>
+  </header>
+
+  @if (loading()) {
+    <app-loading label="Chargement du produit" />
+  } @else if (error()) {
+    <app-error-state [config]="errorConfig()" (retryRequested)="loadProduct()" />
+  } @else if (product(); as item) {
+    <article class="card admin-product-detail">
+      <div>
+        <span class="muted">Nom</span>
+        <strong>{{ item.name }}</strong>
+      </div>
+      <div>
+        <span class="muted">SKU</span>
+        <strong>{{ item.sku }}</strong>
+      </div>
+      <div>
+        <span class="muted">Slug</span>
+        <strong>{{ item.slug }}</strong>
+      </div>
+      <div>
+        <span class="muted">Catégorie (ID)</span>
+        <strong>{{ item.categoryId }}</strong>
+      </div>
+      <div>
+        <span class="muted">Prix (valeur numérique retournée)</span>
+        <strong>{{ item.price | number: '1.2-2' }}</strong>
+      </div>
+      <div>
+        <span class="muted">Stock</span>
+        <strong>{{ item.stockQuantity }}</strong>
+      </div>
+      <div>
+        <span class="muted">État</span>
+        <strong>{{ item.active ? 'Actif' : 'Inactif' }}</strong>
+      </div>
+      <div class="admin-product-detail__description">
+        <span class="muted">Description</span>
+        <p>{{ item.description || 'Aucune description.' }}</p>
+      </div>
+      <p class="admin-product-detail__notice">
+        Le contrat produit ne contient pas d’image. Aucun visuel n’est simulé.
+      </p>
+      <a class="button" [routerLink]="['/admin/products', item.id, 'edit']">Modifier le produit</a>
+    </article>
+  }
+</section>

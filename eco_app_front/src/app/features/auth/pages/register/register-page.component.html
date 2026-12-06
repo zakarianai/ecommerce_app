@@ -1,0 +1,153 @@
+<app-header>
+  <nav class="auth-header-nav" aria-label="Navigation d’authentification">
+    <a class="auth-header-nav__back" routerLink="/">Retour à la boutique</a>
+    <span>Déjà client ?</span>
+    <a class="button button-secondary" routerLink="/login">Se connecter</a>
+  </nav>
+</app-header>
+<main id="main-content" class="auth-shell container">
+  <div class="auth-layout">
+    <aside class="auth-aside" aria-label="Informations sur l’inscription">
+      <p class="eyebrow">Compte EcoApp</p>
+      <h2>Créez un compte pour retrouver votre activité.</h2>
+      <p>Le serveur attribue le rôle du compte lors de l’inscription.</p>
+    </aside>
+    <section class="card auth-card" aria-labelledby="register-title">
+      @if (success()) {
+        <div class="auth-success" role="status">
+          <p class="eyebrow">Compte créé</p>
+          <h1 id="register-title">Inscription réussie</h1>
+          <p>Votre session est ouverte. Vous pouvez continuer vers votre compte.</p>
+          <a class="button" routerLink="/account">Continuer</a>
+        </div>
+      } @else {
+        @if (demoMode) {
+          <aside class="demo-login-note" aria-label="Inscription de démonstration">
+            <p>Le compte créé restera local à cette démonstration.</p>
+            <button class="button button-tertiary" type="button" (click)="fillDemoCredentials()">
+              Préremplir le formulaire
+            </button>
+          </aside>
+        }
+        <p class="eyebrow">Rejoindre EcoApp</p>
+        <h1 id="register-title">Créer un compte</h1>
+        <p class="muted">
+          L’inscription crée un compte standard selon le rôle attribué par le backend.
+        </p>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <label class="form-field">
+            <span>Adresse e-mail</span>
+            <input
+              class="form-control"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              inputmode="email"
+              aria-describedby="email-error"
+            />
+            @if (form.controls.email.touched && form.controls.email.errors?.['required']) {
+              <span class="field-error" id="email-error">L’adresse e-mail est obligatoire.</span>
+            } @else if (form.controls.email.touched && form.controls.email.errors?.['email']) {
+              <span class="field-error" id="email-error">Saisissez une adresse e-mail valide.</span>
+            } @else if (form.controls.email.touched && form.controls.email.errors?.['maxlength']) {
+              <span class="field-error" id="email-error">L’adresse e-mail est trop longue.</span>
+            }
+          </label>
+
+          <div class="form-field">
+            <label for="register-password">Mot de passe</label>
+            <span class="password-control">
+              <input
+                id="register-password"
+                class="form-control"
+                [type]="passwordVisible() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="new-password"
+                aria-describedby="password-error"
+              />
+              <button
+                class="password-control__toggle"
+                type="button"
+                [attr.aria-pressed]="passwordVisible()"
+                [attr.aria-label]="
+                  passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                "
+                (click)="togglePasswordVisibility()"
+              >
+                {{ passwordVisible() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </span>
+            @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+              <span class="field-error" id="password-error">Le mot de passe est obligatoire.</span>
+            } @else if (
+              form.controls.password.touched && form.controls.password.errors?.['minlength']
+            ) {
+              <span class="field-error" id="password-error"
+                >Le mot de passe doit contenir au moins 10 caractères.</span
+              >
+            } @else if (
+              form.controls.password.touched && form.controls.password.errors?.['maxlength']
+            ) {
+              <span class="field-error" id="password-error"
+                >Le mot de passe ne peut dépasser 72 caractères.</span
+              >
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="register-password-confirmation">Confirmer le mot de passe</label>
+            <span class="password-control">
+              <input
+                id="register-password-confirmation"
+                class="form-control"
+                [type]="confirmationVisible() ? 'text' : 'password'"
+                formControlName="passwordConfirmation"
+                autocomplete="new-password"
+                aria-describedby="confirmation-error"
+              />
+              <button
+                class="password-control__toggle"
+                type="button"
+                [attr.aria-pressed]="confirmationVisible()"
+                [attr.aria-label]="
+                  confirmationVisible() ? 'Masquer la confirmation' : 'Afficher la confirmation'
+                "
+                (click)="toggleConfirmationVisibility()"
+              >
+                {{ confirmationVisible() ? 'Masquer' : 'Afficher' }}
+              </button>
+            </span>
+            @if (
+              form.controls.passwordConfirmation.touched &&
+              form.controls.passwordConfirmation.errors?.['required']
+            ) {
+              <span class="field-error" id="confirmation-error"
+                >La confirmation est obligatoire.</span
+              >
+            } @else if (
+              form.controls.passwordConfirmation.touched && form.hasError('passwordMismatch')
+            ) {
+              <span class="field-error" id="confirmation-error"
+                >Les mots de passe ne correspondent pas.</span
+              >
+            }
+          </div>
+
+          @if (errorMessage()) {
+            <p class="auth-error" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <button
+            class="button auth-submit"
+            type="submit"
+            [disabled]="form.invalid || submitting()"
+          >
+            {{ submitting() ? 'Création…' : 'Créer mon compte' }}
+          </button>
+        </form>
+        <p class="auth-switch">Déjà inscrit ? <a routerLink="/login">Se connecter</a></p>
+      }
+    </section>
+  </div>
+</main>
+<app-footer />

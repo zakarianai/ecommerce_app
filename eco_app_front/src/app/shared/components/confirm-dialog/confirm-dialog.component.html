@@ -1,0 +1,17 @@
+<dialog
+  #dialog
+  class="confirm-dialog"
+  [attr.aria-label]="config().title"
+  (cancel)="handleCancel($event)"
+>
+  <h2>{{ config().title }}</h2>
+  <p>{{ config().message }}</p>
+  <div class="dialog-actions">
+    <button class="button button-secondary" type="button" (click)="cancelled.emit()">
+      {{ config().cancelLabel }}
+    </button>
+    <button class="button" type="button" (click)="confirmed.emit()">
+      {{ config().confirmLabel }}
+    </button>
+  </div>
+</dialog>

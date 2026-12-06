@@ -1,0 +1,75 @@
+<main class="demo-home page-shell page-content">
+  <header class="demo-home__hero">
+    <p class="eyebrow">EcoApp · environnement de démonstration</p>
+    <h1>Visitez toute l’application.</h1>
+    <p>
+      Parcours manuel de chaque route existante avec données locales réinitialisables. Les actions
+      restent dans ce navigateur et ne créent aucune commande réelle.
+    </p>
+    <div class="demo-home__actions">
+      <a class="button" routerLink="/">Commencer par la boutique</a>
+      <a class="button button-secondary" routerLink="/login">Ouvrir la connexion démo</a>
+    </div>
+  </header>
+
+  <section class="demo-home__account" aria-labelledby="demo-account-title">
+    <div>
+      <p class="eyebrow">Compte de démonstration client</p>
+      <h2 id="demo-account-title">Connexion locale</h2>
+      <p>Ces identifiants n’existent que dans le build démo et ne sont envoyés à aucun serveur.</p>
+    </div>
+    <dl>
+      <div>
+        <dt>E-mail</dt>
+        <dd>{{ email }}</dd>
+      </div>
+      <div>
+        <dt>Mot de passe</dt>
+        <dd>{{ password }}</dd>
+      </div>
+    </dl>
+    <p>
+      Aucun compte administrateur n’est défini : le backend ne fournit ni rôle ni permission. Les
+      pages admin accessibles ici sont des aperçus locaux, pas une preuve d’autorisation.
+    </p>
+  </section>
+
+  <section class="demo-home__routes" aria-labelledby="demo-routes-title">
+    <div class="demo-home__section-heading">
+      <div>
+        <p class="eyebrow">Inventaire des routes</p>
+        <h2 id="demo-routes-title">Toutes les pages</h2>
+      </div>
+      <span class="demo-route-count">{{ groups().length }} modules inventoriés</span>
+    </div>
+
+    @for (group of groups(); track group.name) {
+      <section class="demo-route-group" [attr.aria-label]="group.name">
+        <h3>{{ group.name }}</h3>
+        <ul>
+          @for (route of group.routes; track route.page) {
+            <li>
+              @if (route.path) {
+                <a [routerLink]="route.path">{{ route.page }}</a>
+              } @else {
+                <span>{{ route.page }}</span>
+              }
+              <span
+                class="demo-route-status"
+                [class.demo-route-status--unavailable]="route.status === 'unavailable'"
+              >
+                {{
+                  route.status === 'local-demo'
+                    ? 'Démo locale'
+                    : route.status === 'unavailable'
+                      ? 'Indisponible'
+                      : 'Page existante'
+                }}
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </section>
+</main>

@@ -1,0 +1,92 @@
+<div class="page-shell page-content catalog-page">
+  <header class="catalog-heading">
+    <p class="eyebrow">La boutique EcoApp</p>
+    <h1>Le catalogue</h1>
+    <p>Recherchez et filtrez les produits disponibles dans la boutique.</p>
+  </header>
+
+  <section class="catalog-controls" aria-label="Recherche et filtres">
+    <button
+      class="button button-secondary catalog-filter-toggle"
+      type="button"
+      [attr.aria-expanded]="filtersOpen()"
+      aria-controls="catalog-filter-drawer"
+      (click)="openFilters()"
+    >
+      Rechercher et filtrer
+    </button>
+    @if (filtersOpen()) {
+      <button
+        class="catalog-filter-scrim"
+        type="button"
+        aria-label="Fermer les filtres"
+        (click)="closeFilters()"
+      ></button>
+    }
+    <div
+      id="catalog-filter-drawer"
+      class="catalog-filter-drawer"
+      [class.catalog-filter-drawer--open]="filtersOpen()"
+      [attr.role]="filtersOpen() ? 'dialog' : null"
+      [attr.aria-modal]="filtersOpen() ? 'true' : null"
+      [attr.aria-labelledby]="filtersOpen() ? 'catalog-filter-title' : null"
+      (keydown.escape)="closeFilters()"
+    >
+      <div class="catalog-filter-drawer__heading">
+        <h2 id="catalog-filter-title">Filtres</h2>
+        <button
+          class="catalog-filter-drawer__close"
+          type="button"
+          aria-label="Fermer le panneau de filtres"
+          (click)="closeFilters()"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      @if (categoriesLoading()) {
+        <app-loading label="Chargement des catégories" />
+      }
+      @if (categoriesError()) {
+        <div class="catalog-category-error" role="alert">
+          <strong>Catégories indisponibles</strong>
+          <p>{{ categoriesError() }}</p>
+          <button class="button button-secondary" type="button" (click)="retryCategories()">
+            Réessayer
+          </button>
+        </div>
+      }
+      <app-product-filters
+        [categories]="categories()"
+        [filters]="filters()"
+        (filtersChanged)="onFiltersChanged($event)"
+      />
+    </div>
+  </section>
+
+  <section class="catalog-results" aria-live="polite">
+    @if (productsLoading()) {
+      <app-loading label="Chargement des produits" />
+    } @else if (productsError()) {
+      <app-error-state [config]="productErrorConfig()" (retryRequested)="retryProducts()" />
+    } @else if (pageData(); as result) {
+      <div class="catalog-results__summary">
+        <p>
+          <strong>{{ result.totalElements }}</strong>
+          {{ result.totalElements === 1 ? 'produit trouvé' : 'produits trouvés' }}
+        </p>
+        @if (result.totalPages > 1) {
+          <p>Page {{ result.page + 1 }} sur {{ result.totalPages }}</p>
+        }
+      </div>
+
+      @if (result.content.length > 0) {
+        <app-product-grid [products]="result.content" />
+        @if (result.totalPages > 1) {
+          <app-pagination [pagination]="pagination()" (pageChange)="onPageChanged($event)" />
+        }
+      } @else {
+        <app-empty-state [config]="emptyState" />
+      }
+    }
+  </section>
+</div>
